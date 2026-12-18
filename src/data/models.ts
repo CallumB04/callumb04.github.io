@@ -12,7 +12,9 @@ export interface Project {
     longDescription: string;
     technologies: string[]; // key of objects in technologies.json, first 3 are "main" technologies, displayed on preview
     status: ProjectStatusType;
-    images: string[]; // file names in project folder (folder also includes banner.png for preview card) (/public/project_images/<project slug>/<file>)
+    // file names in project folder (folder also includes banner.png for preview card) (/public/project_images/<project slug>/<file>)
+    // a nested array is one slide showing those images side by side, e.g. a row of phone screenshots
+    images: (string | string[])[];
     githubRepo?: string; // CallumB04/<repo>
     liveURL?: string;
     featured?: boolean; // is featured on portfolio index page?
